@@ -1,0 +1,16 @@
+data:
+  tickers: # The ETFs to manage
+    - SPY
+    - QQQ
+    - IWM
+    - TLT
+    - GLD
+  start_date: "2005-01-01"
+  end_date: "2026-12-01"
+  raw_path: "data/raw/etf_daily.parquet" # data is downloaded here
+
+strategy:
+  lookback_days: 60 # lookahead for direction, trending up or down
+  vol_window_days: 20 # lookahead for volatility, needs to be less than lookback days
+  target_vol: 0.10 # target volatility
+  max_leverage: 1.5 # maximum leverage, so very low volatility doesn't reward super high leverage
